@@ -116,3 +116,4 @@ Future development should prioritize:
 - Data isolation between users.
 - Secure API key management.
 - Protection of sensitive document information.
+- Documentation update branch created for the capstone workflow.
