@@ -194,28 +194,15 @@ export function TopBar({
   onOpenMobile,
   onNavigate,
   notificationCount,
-  userName,
-  userEmail,
-  onSignOut,
   children,
 }: {
   title: string;
   onOpenMobile: () => void;
   onNavigate: (p: PageId) => void;
   notificationCount: number;
-  userName: string;
-  userEmail: string;
-  onSignOut: () => void;
   children?: React.ReactNode;
 }) {
   const [bellOpen, setBellOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
-  const initials = (userName.trim() || userEmail)
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
 
   return (
     <header className="sticky top-0 z-30 h-16 bg-ivory/90 backdrop-blur border-b border-line flex items-center gap-3 px-4 md:px-8">
@@ -285,55 +272,14 @@ export function TopBar({
           </AnimatePresence>
         </div>
 
-        <div className="relative flex items-center gap-2.5 pl-1">
-          <div className="hidden lg:block leading-tight text-right">
-            <p className="text-sm font-semibold text-ink">{userName}</p>
-            <p className="text-[11px] text-ink-soft">{userEmail}</p>
+        <div className="flex items-center gap-2.5 pl-1">
+          <div className="w-9 h-9 rounded-full bg-champagne-300 text-ink font-heading font-bold text-sm flex items-center justify-center">
+            DU
           </div>
-          <button
-            onClick={() => setProfileOpen((v) => !v)}
-            className="w-9 h-9 rounded-full bg-champagne-300 text-ink font-heading font-bold text-sm flex items-center justify-center cursor-pointer hover:ring-2 hover:ring-champagne-200 transition"
-            aria-label="Account menu"
-          >
-            {initials || 'U'}
-          </button>
-          <AnimatePresence>
-            {profileOpen && (
-              <>
-                <div className="fixed inset-0 z-10" onClick={() => setProfileOpen(false)} />
-                <motion.div
-                  initial={{ opacity: 0, y: -8, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                  transition={{ duration: 0.18 }}
-                  className="absolute right-0 top-11 w-64 bg-card border border-line rounded-2xl shadow-modal z-20 p-2"
-                >
-                  <div className="px-3 py-2 border-b border-line mb-1">
-                    <p className="text-sm font-semibold text-ink truncate">{userName}</p>
-                    <p className="text-xs text-ink-soft truncate">{userEmail}</p>
-                  </div>
-                  <button
-                    onClick={() => {
-                      setProfileOpen(false);
-                      onNavigate('settings');
-                    }}
-                    className="w-full text-left px-3 py-2 rounded-xl text-sm text-ink hover:bg-mist transition-colors cursor-pointer"
-                  >
-                    Settings
-                  </button>
-                  <button
-                    onClick={() => {
-                      setProfileOpen(false);
-                      onSignOut();
-                    }}
-                    className="w-full text-left px-3 py-2 rounded-xl text-sm text-err hover:bg-red-50 transition-colors cursor-pointer"
-                  >
-                    Sign out
-                  </button>
-                </motion.div>
-              </>
-            )}
-          </AnimatePresence>
+          <div className="hidden lg:block leading-tight">
+            <p className="text-sm font-semibold text-ink">Demo User</p>
+            <p className="text-[11px] text-ink-soft">Free plan</p>
+          </div>
         </div>
       </div>
     </header>
