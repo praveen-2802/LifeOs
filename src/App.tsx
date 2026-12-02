@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { Loader2 } from 'lucide-react';
 import {
   Sidebar,
   TopBar,
   SearchInput,
   type PageId,
 } from '@/components/layout/Chrome';
+import { AuthProvider, useAuth } from '@/hooks/useAuth';
 import { AppStoreProvider, useStore } from '@/hooks/useStore';
+import { LoginPage } from '@/pages/LoginPage';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { UploadPage } from '@/pages/UploadPage';
 import { DocumentsPage } from '@/pages/DocumentsPage';
@@ -16,7 +19,6 @@ import { HistoryPage } from '@/pages/HistoryPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { HelpChatWidget } from '@/components/chat/HelpChatWidget';
 import { daysUntil } from '@/lib/types';
-import type { DocumentItem } from '@/lib/types';
 
 const PAGE_TITLES: Record<PageId, string> = {
   dashboard: 'Dashboard',
@@ -33,13 +35,19 @@ function Shell() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [search, setSearch] = useState('');
-  const { reminders, documents } = useStore();
+  const { reminders } = useStore();
+  const { user, signOut } = useAuth();
 
   const overdueCount = reminders.filter(
     (r) => r.status === 'upcoming' && daysUntil(r.due_date) < 0,
   ).length;
 
   const searchOnDocuments = ['documents', 'history'].includes(page);
+
+  const displayName =
+    (user?.user_metadata?.full_name as string | undefined)?.trim() ||
+    user?.email?.split('@')[0] ||
+    'there';
 
   return (
     <div className="flex min-h-screen bg-ivory">
@@ -59,6 +67,9 @@ function Shell() {
           onOpenMobile={() => setMobileOpen(true)}
           onNavigate={setPage}
           notificationCount={overdueCount}
+          userName={displayName}
+          userEmail={user?.email ?? ''}
+          onSignOut={() => void signOut()}
         >
           {searchOnDocuments && <SearchInput value={search} onChange={setSearch} />}
         </TopBar>
@@ -91,10 +102,37 @@ function Shell() {
   );
 }
 
+function Gate() {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-ivory flex flex-col items-center justify-center gap-4">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="w-12 h-12 rounded-2xl bg-sage-500 flex items-center justify-center shadow-soft"
+        >
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M10 9h8a4 4 0 0 1 0 8h-8zm0 8h10a4 4 0 0 1 0 8H10z" stroke="#FAF9F6" strokeWidth="2.4" strokeLinejoin="round" />
+          </svg>
+        </motion.div>
+        <Loader2 size={18} className="text-sage-500 animate-spin" />
+        <p className="text-sm text-ink-soft">Loading LifeOS…</p>
+      </div>
+    );
+  }
+
+  if (!user) return <LoginPage />;
+  return <Shell />;
+}
+
 export default function App() {
   return (
-    <AppStoreProvider>
-      <Shell />
-    </AppStoreProvider>
+    <AuthProvider>
+      <AppStoreProvider>
+        <Gate />
+      </AppStoreProvider>
+    </AuthProvider>
   );
 }

@@ -35,6 +35,7 @@ interface AppStore {
 const StoreContext = createContext<AppStore | null>(null);
 
 export function AppStoreProvider({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
   const [documents, setDocuments] = useState<DocumentItem[]>([]);
   const [reminders, setReminders] = useState<Reminder[]>([]);
   const [loading, setLoading] = useState(true);
@@ -44,6 +45,12 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
     if (!supabaseConfigured) {
       setLoading(false);
       setError('Storage is not connected yet, so your data will not be saved.');
+      return;
+    }
+    if (!user) {
+      setDocuments([]);
+      setReminders([]);
+      setLoading(false);
       return;
     }
     setLoading(true);
@@ -57,7 +64,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [user]);
 
   useEffect(() => {
     void refresh();
