@@ -14,6 +14,7 @@ import { RemindersPage } from '@/pages/RemindersPage';
 import { CalendarPage } from '@/pages/CalendarPage';
 import { HistoryPage } from '@/pages/HistoryPage';
 import { SettingsPage } from '@/pages/SettingsPage';
+import { HelpChatWidget } from '@/components/chat/HelpChatWidget';
 import { daysUntil } from '@/lib/types';
 import type { DocumentItem } from '@/lib/types';
 
@@ -84,6 +85,8 @@ function Shell() {
           </AnimatePresence>
         </main>
       </div>
+
+      <HelpChatWidget />
     </div>
   );
 }

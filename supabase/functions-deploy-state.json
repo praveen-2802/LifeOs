@@ -1,0 +1,13 @@
+{
+  "projectId": "73357057",
+  "functions": {
+    "analyze-document": {
+      "hasChanged": false,
+      "hash": "68a1a409832ff0b55995458ccbcb2a988c7d9893b819eb5cf4b13393badda5bc5334004324fa807c063bedd7e6b818206ae08bffeec0d3b6b5ea40df4b4f4ff8"
+    },
+    "chat-assistant": {
+      "hasChanged": false,
+      "hash": "44e063d7fa1f79c15441ccf16176e673fa1fb74f4ffd6761d9da2508178df6585334004324fa807c063bedd7e6b818206ae08bffeec0d3b6b5ea40df4b4f4ff8"
+    }
+  }
+}
