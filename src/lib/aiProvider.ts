@@ -73,22 +73,18 @@ export class LocalAiProvider implements AiProvider {
   }
 }
 
-export function resolveProvider(externalUrl?: string, externalKey?: string): AiProvider {
-  if (externalUrl && externalKey) {
-    const external = new ExternalAiProvider(externalUrl, externalKey);
-    if (external.isConfigured()) return external;
-  }
-  return null as unknown as AiProvider; // resolved by caller with local fallback
-}
-
+/**
+ * Prefers the secure external AI edge function whenever Supabase is
+ * configured; the provider API key lives only in edge function secrets.
+ * If the edge function is unavailable at call time, useProcessing falls
+ * back to the local provider.
+ */
 export function createProviderChain(localAnalyze: (t: string, f: string) => Analysis): AiProvider {
   const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
   const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
-  const configured = import.meta.env.VITE_LIFEOS_EXTERNAL_AI === 'true';
 
-  if (configured && url && key) {
-    const external = new ExternalAiProvider(url, key);
-    if (external.isConfigured()) return external;
+  if (url && key) {
+    return new ExternalAiProvider(url, key);
   }
   return new LocalAiProvider(localAnalyze);
 }

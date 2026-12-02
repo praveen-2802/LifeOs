@@ -141,8 +141,9 @@ export function SettingsPage() {
           <SectionHeader title="About" />
           <p className="text-sm text-ink-soft leading-relaxed">
             LifeOS reads your documents, identifies what they are, explains them in plain language,
-            and keeps track of what matters — deadlines, action items and follow-ups. Analysis runs
-            on your device; only the extracted text and results are stored.
+            and keeps track of what matters — deadlines, action items and follow-ups. Document text
+            may be processed by an external AI provider through a secure server connection; your API
+            keys are never stored in the app. Only the extracted text and results are saved.
           </p>
           <p className="text-xs text-ink-faint mt-3">Version 1.0.0</p>
         </Card>
